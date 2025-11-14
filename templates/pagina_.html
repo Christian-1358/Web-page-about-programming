@@ -1,0 +1,678 @@
+<!DOCTYPE html>Arrume para mim, a sintaxe 
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Conteúdo de Programação | DevHub</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <link rel="stylesheet" href="/static/paginavenda.css">
+</head>
+<style>
+ 
+    :root {
+        --primary-color: #1a237e;
+        --secondary-color: #3f51b5;
+        --background-color: #f8f9fa;
+        --card-background: #ffffff;
+        --text-color: #333333;
+        --light-text: #6c757d;
+        --accent-color: #00bcd4; 
+        --success-color: #4CAF50;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+    
+    h1, h2, h3 {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    header {
+        background-color: var(--primary-color);
+        padding: 1.5em 0;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    header h1 {
+        color: white;
+        margin: 0 0 0.5em 0;
+        font-size: 2.5em;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-bottom: 2px solid transparent;
+        transition: border-bottom 0.3s ease;
+    }
+    nav a:hover {
+        border-bottom: 2px solid white;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .hero h2 {
+        color: white;
+        font-size: 3em;
+        margin-bottom: 15px;
+        border-bottom: none;
+    }
+
+    .hero p {
+        font-size: 1.2em;
+        max-width: 800px;
+        margin: 0 auto 30px auto;
+        opacity: 0.9;
+    }
+
+    .hero .cta-button {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .hero .cta-button:hover {
+        background-color: #0097a7;
+    }
+
+    main {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .secao {
+        margin-bottom: 60px;
+        padding-top: 20px;
+    }
+    .secao h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2em;
+        border-bottom: 2px solid var(--secondary-color);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    .card {
+        background: var(--card-background);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-left: 5px solid var(--secondary-color);
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    }
+    .card p {
+        color: var(--light-text);
+    }
+    .card a {
+        display: inline-block;
+        margin-top: 15px;
+        color: var(--secondary-color);
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .conteudo-detalhado article {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        line-height: 1.7;
+    }
+    
+    .conteudo-detalhado h3 {
+        color: var(--secondary-color);
+        border-bottom: 2px solid var(--secondary-color);
+        padding-bottom: 5px;
+        margin-top: 0;
+    }
+    
+
+    .playground {
+        background: #222; 
+        border-radius: 10px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        margin-top: 30px;
+    }
+    
+    .CodeMirror {
+        height: 100% !important; 
+        min-height: 250px; 
+        font-size: 16px; 
+        line-height: 1.5;
+        border-radius: 6px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        margin-top: 15px; 
+    }
+    .playground .CodeMirror {
+        margin-top: 0;
+        box-shadow: none; 
+        height: 100%;
+    }
+    .conteudo-detalhado article .CodeMirror {
+        margin-top: 0;
+        margin-bottom: 20px; 
+    }
+
+    .editor-container {
+        display: flex;
+        flex-direction: column; 
+        height: 500px; 
+    }
+    
+    .code-area, .preview-area {
+        flex: 1; 
+        padding: 0;
+        overflow: hidden; 
+    }
+
+    .code-area {
+        border-bottom: 1px solid #444; 
+        min-height: 250px; 
+        position: relative;
+    }
+    
+    .preview-area {
+        background-color: white;
+        padding: 10px;
+        overflow: auto;
+    }
+    
+    .preview-area h4 {
+        margin: 0 0 5px 0;
+        color: var(--primary-color);
+        font-size: 1.1em;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+    }
+
+    #preview-frame {
+        width: 100%; 
+        height: 100%; 
+        border: none;
+        background-color: white;
+    }
+
+    @media (min-width: 800px) {
+        .editor-container {
+            flex-direction: row;
+        }
+        .code-area {
+            border-right: 1px solid #444; 
+            border-bottom: none;
+        }
+    }
+
+    .curso-card {
+        background: var(--card-background);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        border: 2px solid var(--success-color); 
+        text-align: center;
+    }
+    .curso-card h3 {
+        color: var(--success-color);
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    .curso-card .curso-link {
+        background-color: var(--success-color);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+        margin-top: 15px;
+        display: inline-block;
+    }
+    .curso-card .curso-link:hover {
+        background-color: #388e3c;
+    }
+
+
+    .secao-recursos ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    footer {
+        background-color: #212529; 
+        color: #aaaaaa;
+        text-align: center;
+        padding: 1.5em 0;
+        margin-top: 50px;
+        font-size: 0.9em;
+    }
+</style>
+<body>
+    <header>
+        <h1>DevHub: Conhecimento em Código</h1>
+        <nav>
+            <a href="#conteudo-resumo">Início</a> 
+            <a href="#html-css-secao">HTML/CSS</a>
+            <a href="#javascript-secao">JavaScript</a>
+            <a href="#python-secao">Python</a>
+            <a href="#git-secao">Git/GitHub</a> 
+            <a href="#sql-secao">SQL</a>
+            <a href="#docker-secao">Docker</a>
+            <a href="#cursos-secao">Cursos</a> 
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Domine o Desenvolvimento Web e o Código Moderno.</h2>
+        <p>Aprenda as linguagens mais demandadas do mercado e construa aplicações robustas com Python, Flask, JavaScript e SQL.</p>
+        <a href="#conteudo-resumo" class="cta-button">Comece a Aprender Agora</a>
+    </section>
+
+    <main>
+        <section id="conteudo-resumo" class="secao">
+            <h2>Caminhos de Aprendizado</h2>
+            <div class="card-container">
+                <article class="card">
+                    <h3>HTML e CSS Essenciais</h3>
+                    <p>Crie a estrutura (esqueleto) e o estilo (pele) de qualquer página web.</p>
+                    <a href="#html-css-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+
+                <article class="card">
+                    <h3>JavaScript Moderno (ES6+)</h3>
+                    <p>Domine os recursos mais recentes do JavaScript para construir interfaces interativas e dinâmicas.</p>
+                    <a href="#javascript-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+
+                <article class="card">
+                    <h3>Python com Flask</h3>
+                    <p>Crie aplicações web completas, desde a API até a interface do usuário, utilizando o micro-framework Flask.</p>
+                    <a href="#python-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+                
+                <article class="card">
+                    <h3>Versionamento com Git</h3>
+                    <p>Aprenda a colaborar e rastrear todas as mudanças do seu código de forma profissional.</p>
+                    <a href="#git-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+
+                <article class="card">
+                    <h3>Bancos de Dados SQL</h3>
+                    <p>Aprenda a modelar, consultar e gerenciar dados essenciais para qualquer aplicação profissional.</p>
+                    <a href="#sql-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+
+                <article class="card">
+                    <h3>Introdução ao Docker</h3>
+                    <p>Crie ambientes isolados e garanta que sua aplicação funcione da mesma forma em qualquer lugar.</p>
+                    <a href="#docker-secao">Ver Conteúdo Detalhado</a> 
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="html-css-secao" class="secao conteudo-detalhado">
+            <h2>Guia Detalhado: HTML e CSS 🌐</h2>
+            
+            <article>
+                <h3>1. Editor Interativo: Playground em Tempo Real 🚀</h3>
+                <p>Este editor é **totalmente funcional**. Edite o código HTML/CSS/JS no painel esquerdo e veja o resultado imediatamente no painel direito. Use-o para testar *snippets* e entender a estrutura.</p>
+                
+                <div class="playground">
+                    <div class="editor-container">
+                        
+                        <div class="code-area">
+                            <textarea id="editor-html-css-js">
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    h1 { color: #3f51b5; }
+    .caixa { 
+        background: #e8eaf6; 
+        padding: 15px; 
+        border-radius: 8px; 
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <h1>DevHub Interativo</h1>
+    <p id="mensagem">Altere este texto!</p>
+  </div>
+  
+  <script>
+    document.getElementById('mensagem').style.color = '#1a237e';
+  </script>
+</body>
+</html></textarea>
+                        </div>
+
+                        <div class="preview-area">
+                            <h4>Resultado:</h4>
+                            <iframe id="preview-frame"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="javascript-secao" class="secao conteudo-detalhado">
+            <h2>Guia Detalhado: JavaScript Moderno (ES6+) ✨</h2>
+            <article>
+                <h3>1. Função Arrow, Variáveis Modernas e Template Strings</h3>
+                <p>Use este editor para praticar a sintaxe JavaScript moderna. Este editor é para **prática de sintaxe**, a execução real é feita no seu navegador ou console.</p>
+                
+                <textarea id="editor-javascript">
+const nome = "DevHub";
+const ano = 2025;
+
+// Função arrow concisa
+const criarMensagem = (projeto, data) => 
+    `O projeto ${projeto} foi lançado em ${data}.`;
+
+// Declaração de objeto e desestruturação
+const usuario = { id: 101, email: "dev@hub.com" };
+const { email } = usuario;
+
+// console.log(criarMensagem(nome, ano));
+// console.log(`Email do usuário: ${email}`);
+                </textarea>
+            </article>
+        </section>
+        
+        <hr>
+
+        <section id="python-secao" class="secao conteudo-detalhado">
+            <h2>Guia Detalhado: Python com Flask 🐍</h2>
+            <article>
+                <h3>1. Rota e Lógica Básica em Flask</h3>
+                <p>O Flask exige um ambiente Python rodando em um servidor. Edite o código para praticar a sintaxe Flask e a lógica Python.</p>
+                
+                <textarea id="editor-python">
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+# Rota com variável dinâmica
+@app.route('/saudar/<nome>')
+def saudar_usuario(nome):
+    return f"Olá, {nome.capitalize()}! Bem-vindo ao DevHub."
+
+# Exemplo de lógica Python:
+def calcular_area(base, altura):
+    return base * altura / 2
+
+if __name__ == '__main__':
+    # Para rodar, execute 'python app.py' no terminal
+    # print(f"Área do triângulo: {calcular_area(10, 5)}")
+    # app.run(debug=True)
+                </textarea>
+            </article>
+        </section>
+        
+        <hr>
+        
+        <section id="git-secao" class="secao conteudo-detalhado">
+            <h2>Guia Detalhado: Git e GitHub (Versionamento) 🐙</h2>
+            
+            <article>
+                <h3>1. Comandos Fundamentais e Fluxo de Trabalho</h3>
+                <p>Use este editor para memorizar e praticar o fluxo de trabalho essencial do Git. A execução deve ser feita no seu **terminal**.</p>
+                
+                <textarea id="editor-git">
+# 1. Configurar sua identidade (uma única vez)
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"
+
+# 2. Criar um novo branch para novas funcionalidades (feature)
+git checkout -b feature/novo-recurso
+
+# 3. Preparar e Salvar o trabalho
+git add .
+git commit -m "feat: Adiciona funcionalidade X no backend"
+
+# 4. Enviar para o repositório remoto
+git push origin feature/novo-recurso
+
+# 5. Voltar para o branch principal e atualizar
+git checkout main
+git pull origin main
+                </textarea>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="sql-secao" classao conteudo-detalhado">
+            <h2>Guia Detalhado: Bancos de Dados SQL 💾</h2>
+            <article>
+                <h3>1. Comandos Essenciais (CRUD)</h3>
+                <p>Pratique as quatro operações essenciais do SQL: **C**reate (Criação), **R**ead (Leitura), **U**pdate (Atualização) e **D**elete (Exclusão).</p>
+                
+                <textarea id="editor-sql">
+-- CREATE: Criar uma nova tabela
+CREATE TABLE clientes (
+    id INT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE
+);
+
+-- READ: Selecionar dados com filtro e agregação
+SELECT categoria, COUNT(id) AS total_produtos
+FROM produtos 
+GROUP BY categoria
+HAVING COUNT(id) > 10;
+
+-- UPDATE: Atualizar um registro
+UPDATE clientes
+SET email = 'novo@email.com'
+WHERE id = 5;
+
+-- DELETE: Remover um registro
+DELETE FROM clientes
+WHERE nome = 'Cliente Antigo';
+                </textarea>
+            </article>
+        </section>
+
+        <hr>
+        <section id="docker-secao" classeo-detalhado">
+            <h2>Guia Detalhado: Docker e Contêineres 🐳</h2>
+            
+            <article>
+                <h3>1. Comandos Docker e Dockerfile</h3>
+                <p>Os comandos abaixo são usados para construir, listar e executar contêineres e imagens. Este editor usa o modo **Shell** para um destaque de sintaxe adequado.</p>
+                
+                <textarea id="editor-docker">
+# 1. Construir uma imagem a partir do Dockerfile no diretório atual
+docker build -t minha-app-python .
+
+# 2. Listar todas as imagens que você possui
+docker images
+
+# 3. Rodar um contêiner (mapear porta 8080 local para 5000 no contêiner)
+docker run -d -p 8080:5000 --name meu-servidor minha-app-python
+
+# 4. Ver os logs de um contêiner em tempo real
+docker logs -f meu-servidor
+
+# 5. Parar e remover o contêiner
+docker stop meu-servidor
+docker rm meu-servidor
+                </textarea>
+            </article>
+        </section>
+
+        <hr>
+        
+        <section id="cursos-secao" class="secao">
+            <h2>🎓 Cursos e Formações Recomendadas</h2>
+            <p style="text-align: center; font-size: 1.1em; max-width: 800px; margin: 0 auto 30px auto;">
+                Para transformar o conhecimento teórico em prática profissional, recomendamos programas estruturados:
+            </p>
+            
+            <div class="card-container">
+                <article class="curso-card">
+                    <h3>Curso Completo de Python na Kiwify</h3>
+                    <p>Formação completa e estruturada, cobrindo do zero aos tópicos avançados de Python, com aulas práticas e projetos reais.</p>
+                    <ul>
+                        <li>Conteúdo Completo e Atualizado</li>
+                        <li>Exercícios Práticos e Projetos Reais</li>
+                        <li>Certificado Kiwify</li>
+                    </ul>
+                    <a href="https://pay.kiwify.com.br/zZ9bsTL" target="_blank" class="curso-link">
+                        Acesse o Curso Agora (Kiwify)
+                    </a>
+                    <p style="font-size: 0.9em; margin-top: 10px; color: var(--light-text);">*Use o cupom PYTHON30 para 30% de desconto por tempo limitado.</p>
+                </article>
+                
+                <article class="card">
+                    <h3>Formação Full-Stack DevHub</h3>
+                    <p>Um programa focado em te preparar para o mercado, combinando as linguagens Front-end e Back-end (HTML, CSS, JS, Python/Flask, SQL).</p>
+                    <a href="#contato">Saber Mais</a>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="recursos" class="secao secao-recursos">
+            <h2>Ferramentas Essenciais para Desenvolvedores</h2>
+            <ul>
+                <li><a href="https://git-scm.com/" target="_blank">Git & GitHub</a></li>
+                <li><a href="https://docs.docker.com/" target="_blank">Docker</a></li>
+                <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank">MDN Web Docs</a></li>
+                <li><a href="https://stackoverflow.com/" target="_blank">Stack Overflow</a></li>
+            </ul>
+        </section>
+
+        <section id="contato" class="secao" style="text-align: center;">
+            <h2>Pronto para Codar?</h2>
+            <p style="font-size: 1.2em;">Junte-se à nossa comunidade e comece a construir seu próximo projeto hoje mesmo!</p>
+            <a href="#" style="background-color: var(--secondary-color); color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px; display: inline-block;">Inscreva-se Agora</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>DevHub. Desenvolvido com  e Flask. | Termos de Uso | Privacidade</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/shell/shell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/autoCloseTags.min.js"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const staticEditors = [
+                { id: 'editor-javascript', mode: 'javascript' },
+                { id: 'editor-python', mode: 'python' },
+                { id: 'editor-git', mode: 'shell' },
+                { id: 'editor-sql', mode: 'text/x-sql' },
+                { id: 'editor-docker', mode: 'shell' }
+            ];
+
+            const initializeCodeMirrorArea = (elementId, mode, lineNumbers = true) => {
+                const editorElement = document.getElementById(elementId);
+                if (editorElement) {
+                    const editor = CodeMirror.fromTextArea(editorElement, {
+                        mode: mode, 
+                        theme: "monokai",   
+                        lineNumbers: lineNumbers, 
+                        autoCloseTags: (mode === 'htmlmixed'), 
+                        matchBrackets: true,
+                        readOnly: false
+                    });
+                    
+                    editor.setSize(null, editorElement.offsetHeight);
+                }
+            };
+                
+
+      
+            const editorHtmlCssJsElement = document.getElementById('editor-html-css-js');
+            const previewFrame = document.getElementById('preview-frame');
+            
+            if (editorHtmlCssJsElement && previewFrame) {
+                const editor = CodeMirror.fromTextArea(editorHtmlCssJsElement, {
+                    mode: "htmlmixed", 
+                    theme: "monokai",   
+                    lineNumbers: true,  
+                    autoCloseTags: true, 
+                    matchBrackets: true 
+                });
+
+                const renderCode = () => {
+                    const code = editor.getValue();
+                    const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+                    
+                    iframeDoc.open();
+                    iframeDoc.write('<style>body { margin: 10px; font-family: sans-serif; }</style>' + code); 
+                    iframeDoc.close();
+                };
+
+                editor.on("change", renderCode);
+                renderCode(); 
+            }
+            
+
+            
+            staticEditors.forEach(editor => {
+                initializeCodeMirrorArea(editor.id, editor.mode);
+            });
+
+        });
+    </script>
+</body>
+</html>
